@@ -21,7 +21,7 @@ const departments = [
     ],
   },
   {
-    name: "Marketing",
+    name: "Marketing and Representatives",
     image: "/execs/team/marketing_and_reps1.webp",
     executives: [
       { name: "Nathan Oribhabor", position: "Co-VP of Marketing", image: "/execs/individual/nathan_head2.webp", bio: "3rd year Arts Management and Media Studies student. Favourite sport: Hockey. Favourite team: Toronto Maple Leafs", linkedin: "https://www.linkedin.com/in/nathan-oribhabor-81755a323/" },
@@ -30,6 +30,8 @@ const departments = [
       { name: "Jovita Au", position: "Graphic Designer", image: "/execs/individual/jovita_head.webp", bio: "5th year Management and Marketing student. Favourite sport: Hockey", linkedin: "linkedin.com/in/jovita-au" },
       { name: "Audrey Sun", position: "Marketing & Photography", image: "/execs/individual/audrey_head.webp", bio: "2nd year MIB BBA student. Favourite sport: Skating", linkedin: "https://www.linkedin.com/in/audrey-sun-6a3655320/" },
       { name: "Arden Rego", position: "N/A", image: "/execs/individual/arden_head.webp", bio: "4th year Mental Health and Neuroscience student. Favourite sports: Soccer and Hockey. Favourite teams: Liverpool FC and the Ottawa Senators", linkedin: "https://www.linkedin.com/in/arden-rego/" },
+      { name: "Layla", position: "First Year Representative", image: "/execs/individual/layla_head.webp", bio: "1st year" },
+      { name: "Alex", position: "First Year Representative", image: "/execs/individual/alex_head.webp", bio: "1st year"},
     ],
   },
   {
