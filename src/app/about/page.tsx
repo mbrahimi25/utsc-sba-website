@@ -40,15 +40,18 @@ const departments = [
     executives: [
       { name: "Ahso Yun", position: "VP of Outreach", image: "/execs/individual/ahso_head.webp", bio: "2nd year BBA Co-op student specializing in Entrepreneurship. Favourite sport: Soccer. Favourite team: Manchester United", linkedin: "https://www.linkedin.com/in/ahso-yun-2oo6o529" },
       { name: "Julien Dimitriou", position: "Industry and Sponsorship Coordinator", image: "/execs/individual/julien_head.webp", bio: "2nd year BBA student specializing in Management and International Business. Favourite sport: Jujutsu. Favourite athlete: Ilia Topuria", linkedin: "https://www.linkedin.com/in/julien-dimitriou/" },
-      { name: "Sean Park", position: "N/A", image: "/execs/individual/sean_head.webp", bio: "2nd year Business Administration and Management student.", linkedin: "https://www.linkedin.com/in/sean-park-76a7192b0/" },
+      { name: "Sean Park", position: "Outreach Coordinator", image: "/execs/individual/sean_head.webp", bio: "2nd year Business Administration and Management student. Favourite sport: Bodybuilding. Favourite athlete: Jay Cutler", linkedin: "https://www.linkedin.com/in/sean-park-76a7192b0/" },
+      { name: "Yaqoob Darman", position: "Outreach Coordinator", image: "/execs/individual/yaqoob_head.webp", bio: "2nd year Management student. Favourite sport: Basketball. Favourite athlete: Kyrie Irving", linkedin: "https://www.linkedin.com/in/yaqoob-darman/" },
     ],
   },
   {
     name: "Events",
-    image: "/execs/team/events.webp",
+    image: "/execs/team/events2.webp",
     executives: [
       { name: "Elena Parennas", position: "VP of Events", image: "/execs/individual/elena_head.webp", bio: "3rd year Business Management student. Favourite sport: Soccer. Favourite team: FC Barcelona", linkedin: "https://www.linkedin.com/in/elena-parrenas" },
       { name: "Kyrie Ou", position: "Events Director", image: "/execs/individual/kyrie_head.webp", bio: "2nd year Statistics student. Favourite sport: Basketball", linkedin: "https://www.linkedin.com/in/kyrieouoft/" },
+      { name: "Brooke Maslen-Burke", position: "Events Director", image: "/execs/individual/brooke_head.webp", bio: "4th year Political Science student. Favourite sports: Basketball and Volleyball", linkedin: "https://www.linkedin.com/in/brooke-maslen-burke-7984a4379/" },
+      { name: "Sabrina Cheng", position: "Events Director", image: "/execs/individual/sabrina_head.webp", bio: "3rd year Management student. Favourite sports: Dance and Taekwondo. Favourite athlete: Yuzuru Hanyu", linkedin: "https://www.linkedin.com/in/sabrinaa-cheng/" },
     ],
   },
   {
