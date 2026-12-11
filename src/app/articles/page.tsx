@@ -35,7 +35,9 @@ export default function ArticlesPage() {
     <main className="min-h-screen">
       <Navbar />
 
-      <h1 className="mt-12 flex justify-center text-4xl font-bold">Articles</h1>
+      <h1 className="mt-12 flex justify-center text-4xl font-bold">
+        Articles
+      </h1>
 
       <p className="mt-8 text-center text-xl">
         Explore our archive of past sports stories, packed with highlights, insights, and every moment you may have missed. 
