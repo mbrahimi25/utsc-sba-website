@@ -28,7 +28,7 @@ export default function ExecutiveDepartments({ departments }: { departments: Dep
         const panelId = `department-${department.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
         return (
-          <section key={department.name} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
+          <section key={department.name} className="overflow-hidden border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-950">
             <button
               type="button"
               aria-expanded={expanded}

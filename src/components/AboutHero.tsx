@@ -8,7 +8,7 @@ export default function AboutHero() {
   return (
     <section className="bg-sba-dark-red px-5 py-10 text-white sm:px-8 sm:py-14 lg:px-12 lg:py-16">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className="w-full overflow-hidden rounded-lg shadow-xl ring-1 ring-white/15">
+        <div className="w-full overflow-hidden shadow-xl ring-1 ring-white/15">
           <Image
             //src="/sba_logo_background.webp"
             src="/execs/team/team_photo2.webp"

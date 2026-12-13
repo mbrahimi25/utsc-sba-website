@@ -28,7 +28,7 @@ export default function ExecutiveCard({ name, position, image, bio, linkedin,}: 
       {/* Card Content */}
       <div className="p-4 sm:p-6">
         {/* Position Badge */}
-        <span className="inline-block bg-gray-200 text-gray-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2">
+        <span className="inline-block max-w-full truncate border-l-2 border-gray-400 bg-gray-100 px-2.5 py-1 text-xs font-semibold leading-tight text-black mb-2">
           {position}
         </span>
 
