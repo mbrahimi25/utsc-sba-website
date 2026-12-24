@@ -13,7 +13,7 @@ export interface Event {
 export const events: Event[] = [
     {
         title: "Networking Night Recap",
-        image: "/2026_networking/IMG_2600.JPG",
+        image: "/2026_networking/2026_networking_thumb.webp",
         description: "An overview of the 2026 Off the Field, On the Network event",
         author: "Mohamed Brahimi",
         date: "December 2026",

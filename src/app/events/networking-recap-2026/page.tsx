@@ -21,7 +21,7 @@ export default function NetworkingRecap2026() {
       <ArticleHero
       title="Off the Field, On the Network 2026 | Event Recap"
       author="Mohamed Brahimi"
-      image="/2026_networking/IMG_2600.JPG"
+      image="/2026_networking/2026_networking_thumb.webp"
       width={1166}
       height={468}
       caption="The 2026 Networking Night Panel"
@@ -56,11 +56,34 @@ export default function NetworkingRecap2026() {
         </ArticleP>
 
         <ArticleUL>
-          <li>Anthony Cicirello</li>
-          <li>Gabriela Estrada</li>
-          <li>Anthony Morra</li>
+          <li>Anthony Cicirello - Student Experience Team Lead, University of Toronto Scarborough</li>
+          <ArticleP>
+            A proud UTSC alumnus with over 20 years of involvement in the university community as a student, 
+            coach, staff member, and mentor. Drawing on his extensive background in university life as well as 
+            soccer and volleyball coaching, he has mentored over 1,000 student-athletes and brought valuable 
+            perspectives on leadership development and student engagement.
+          </ArticleP>
+
+          <li>Gabriela Estrada - Executive Director, Girls Forward Foundation</li>
+          <ArticleP>
+            A UTSC alumna, researcher, and sport advocate with over 17 years of experience in the sport and 
+            physical activity sector. Gaby shared her passion for empowering girls through sport by championing 
+            confidence, leadership, and inclusion.
+          </ArticleP>
+
+          <li>Anthony Morra - Entrepreneur & CEO, Bladetech Hockey</li>
+          <ArticleP>
+            A proud UTSC alumnus leading a hockey technology company focused on improving athlete performance. 
+            He offered insights drawn from his experience at the intersection of business, sports, and innovation.
+          </ArticleP>
         </ArticleUL>
 
+        <Image
+        src="/2026_networking/DSCF1731.webp"
+        alt=""
+        width={580}
+        height={234}
+        />
 
       </div>
 
