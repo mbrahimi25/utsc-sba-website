@@ -8,6 +8,29 @@ html {
   scroll-behavior: smooth;
 }
 
+@keyframes carousel-enter-right {
+  from { opacity: 0; transform: translateX(1.5rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes carousel-enter-left {
+  from { opacity: 0; transform: translateX(-1.5rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-carousel-right {
+  animation: carousel-enter-right 280ms ease-out both;
+}
+
+.animate-carousel-left {
+  animation: carousel-enter-left 280ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-carousel-right,
+  .animate-carousel-left { animation: none; }
+}
+
 main {
   background-color: #ffffff;
   @apply transition-colors duration-300;

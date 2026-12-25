@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import ArticleHero from "@/components/ArticleHero"
 import ArticleP from "@/components/ArticleP"
 import ArticleUL from "@/components/ArticleUL"
-import Image from "next/image";
+import ArticleCarousel from "@/components/ArticleCarousel";
 import Footer from "@/components/Footer";
 
 import type { Metadata } from 'next';
@@ -78,11 +78,22 @@ export default function NetworkingRecap2026() {
           </ArticleP>
         </ArticleUL>
 
-        <Image
-        src="/2026_networking/DSCF1731.webp"
-        alt=""
-        width={580}
-        height={234}
+        <ArticleCarousel
+          images={[
+            "/2026_networking/DSCF1731.webp",
+            "/2026_networking/DSCF1722.webp",
+            "/2026_networking/DSCF1734.webp",
+          ]}
+          alts={[
+            "Event attendees at the photobooth alongside club executives Mohamed, Ahso, and Kai.", 
+            "UTSC SBA president Sem holding a can of Red Bull.", 
+            "Event attendees posing for a photo."
+          ]}
+          captions={[
+            "Networking Night Photobooth! Ft. Mohamed, Ahso, and Kai", 
+            "Mr. President himself with a Red Bull!", 
+            "😁✌️"
+          ]}
         />
 
       </div>

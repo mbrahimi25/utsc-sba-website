@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Divider from "@/components/Divider";
 import ArticleEventCard from "@/components/ArticleEventCard";
 import Footer from "@/components/Footer";
+import ArticleSortDropdown from "@/components/ArticleSortDropdown";
 import { articles } from "@/data/articles";
 
 export default function ArticlesPage() {
@@ -45,23 +46,7 @@ export default function ArticlesPage() {
 
       <Divider />
 
-      {/* Sorting Dropdown Controls */}
-      <div className="flex justify-center mt-6">
-        <div className="flex items-center gap-3">
-          <label htmlFor="sort" className="font-medium text-sm">Sort by:</label>
-          <select
-            id="sort"
-            value={sortOrder}
-            onChange={(e) => setSortOrder(e.target.value)}
-            className="border rounded-md px-3 py-1.5 text-sm bg-background shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="az">Alphabetical (A-Z)</option>
-            <option value="za">Alphabetical (Z-A)</option>
-          </select>
-        </div>
-      </div>
+      <ArticleSortDropdown sortOrder={sortOrder} setSortOrder={setSortOrder} />
 
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-6 max-w-5xl mx-auto">
         {sortedArticles.map((article, index) => (
