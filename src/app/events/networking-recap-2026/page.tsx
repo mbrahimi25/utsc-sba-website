@@ -37,6 +37,24 @@ export default function NetworkingRecap2026() {
           and industry leaders to explore the intersection of sports, leadership, business, and student engagement.
         </ArticleP>
 
+        <ArticleCarousel
+          images={[
+            "/2026_networking/DSCF1731.webp",
+            "/2026_networking/DSCF1722.webp",
+            "/2026_networking/DSCF1734.webp",
+          ]}
+          alts={[
+            "Event attendees at the photobooth alongside club executives Mohamed, Ahso, and Kai.", 
+            "UTSC SBA president Sem holding a can of Red Bull.", 
+            "Event attendees posing for a photo."
+          ]}
+          captions={[
+            "Networking Night Photobooth! Ft. Mohamed, Ahso, and Kai", 
+            "Mr. President himself with a Red Bull!", 
+            "😁✌️"
+          ]}
+        />
+
         <ArticleP>
           <b>Event Schedule:</b>
         </ArticleP>
@@ -77,24 +95,6 @@ export default function NetworkingRecap2026() {
             He offered insights drawn from his experience at the intersection of business, sports, and innovation.
           </ArticleP>
         </ArticleUL>
-
-        <ArticleCarousel
-          images={[
-            "/2026_networking/DSCF1731.webp",
-            "/2026_networking/DSCF1722.webp",
-            "/2026_networking/DSCF1734.webp",
-          ]}
-          alts={[
-            "Event attendees at the photobooth alongside club executives Mohamed, Ahso, and Kai.", 
-            "UTSC SBA president Sem holding a can of Red Bull.", 
-            "Event attendees posing for a photo."
-          ]}
-          captions={[
-            "Networking Night Photobooth! Ft. Mohamed, Ahso, and Kai", 
-            "Mr. President himself with a Red Bull!", 
-            "😁✌️"
-          ]}
-        />
 
       </div>
 

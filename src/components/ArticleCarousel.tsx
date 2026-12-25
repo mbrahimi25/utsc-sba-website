@@ -35,6 +35,7 @@ export default function ArticleCarousel({ images, alts, captions }: ArticleCarou
             fill
             sizes="(max-width: 896px) 100vw, 896px"
             className="object-cover"
+            fetchPriority="high"
             priority={activeIndex === 0}
           />
         </div>

@@ -36,6 +36,7 @@ export default function WideCarousel({ images, alts, captions }: WideCarouselPro
             fill
             sizes="100vw"
             className="object-cover"
+            fetchPriority="high"
             priority={activeIndex === 0}
           />
         </div>
