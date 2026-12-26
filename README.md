@@ -4,15 +4,24 @@ The public website for the University of Toronto Scarborough Sports Business Ass
 
 ## Contents
 
+- [Tech stack](#tech-stack)
 - [Quick start](#quick-start)
-- [How the site is organized](#how-the-site-is-organized)
-- [Pages and routes](#pages-and-routes)
+- [Main folders and pages](#main-folders-and-pages)
 - [Shared components](#shared-components)
 - [Adding and updating content](#adding-and-updating-content)
 - [Images and other assets](#images-and-other-assets)
 - [Styling and UI](#styling-and-ui)
 - [Project configuration](#project-configuration)
 - [Useful commands](#useful-commands)
+
+## Tech stack
+
+- **Framework:** Next.js 16 with the App Router, using React 19 for the page and component UI.
+- **Language:** TypeScript, with strict checking enabled and the `@/*` alias mapped to `src/*`.
+- **Rendering and content:** Routes are implemented under `src/app`. Article, event, and executive content is stored in typed TypeScript modules; the site currently has no database or custom API layer. Components render on the server by default, with client components for interactive features such as carousels, sorting, and the theme toggle.
+- **Styling:** Tailwind CSS 4 through its PostCSS plugin, plus project CSS in `src/app/globals.css`. The stylesheet imports `tw-animate-css` and shadcn's Tailwind theme utilities; the site's components live in `src/components`.
+- **UI libraries:** `react-icons` supplies the icons, and Next.js `Image` and `Link` are used for optimized images and navigation. The carousels are implemented in local components.
+- **Analytics and tooling:** Vercel Analytics is rendered on the homepage. npm manages dependencies and scripts; ESLint checks the code, and `next build` creates the production build.
 
 ## Quick start
 
@@ -34,7 +43,7 @@ Open the local URL printed by Next.js (usually `http://localhost:3000`). Stop th
 
 Before handing off or merging a larger change, run `npm run lint` and `npm run build` to catch lint and production-build issues.
 
-## How the site is organized
+## Main folders and pages
 
 This project uses the **Next.js App Router**. Folders under `src/app` represent URL segments; a folder's `page.tsx` file makes that URL a page. The root layout provides document-level setup, while pages compose shared navigation, content, and footer.
 
@@ -51,85 +60,49 @@ This project uses the **Next.js App Router**. Folders under `src/app` represent 
 +-- package.json            # Dependencies and npm commands
 +-- next.config.ts          # Next.js configuration
 +-- tsconfig.json           # TypeScript configuration and aliases
-+-- components.json         # shadcn/ui configuration
 ```
 
 <details>
-<summary>More about the main folders</summary>
+<summary>More about the main folders and pages</summary>
 
-| Folder            | What belongs here                                                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/app/`        | Route pages and app-wide setup. Nested route folders map to nested URLs.                                                                                                       |
-| `src/components/` | Components used by one or more pages. `ui/` contains reusable primitives; feature folders can hold specialized components.                                                     |
-| `src/data/`       | Typed arrays used to populate listing pages and homepage cards.                                                                                                                |
-| `src/lib/`        | Shared helpers such as `cn`, the project's class-name utility.                                                                                                                 |
-| `public/`         | Public assets. A file at `public/articles/story.webp` is referenced in code as `/articles/story.webp`.                                                                         |
-| `non_public/`     | Working/source copies of images, including `raw`, `new`, and `compressed` collections. This directory is ignored by Git; only assets copied into `public/` ship with the site. |
-| `scripts/`        | Local scripts, currently including an image compression script. Also ignored by Git.                                                                                           |
+| Folder or page           | What belongs here                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/`               | Route pages and app-wide setup. Nested route folders map to nested URLs.                                                                                                       |
+| `src/app/page.tsx`       | Homepage, including the carousel and featured article and event.                                                                                                               |
+| `src/app/about/page.tsx` | About page, with executive departments and team information.                                                                                                                   |
+| `src/app/not-found.tsx`  | Custom 404 page shown for routes that do not resolve.                                                                                                                          |
+| `src/app/articles/`      | Article listing and individual article detail pages. Each article has its own subfolder; add its listing data in `src/data/articles.ts`.                                       |
+| `src/app/events/`        | Event listing and individual event detail pages. Each event has its own subfolder; add its listing data in `src/data/events.ts`.                                               |
+| `src/components/`        | Components used by one or more pages. Feature folders can hold specialized components.                                                                                         |
+| `src/data/`              | Typed arrays used to populate listing pages and homepage cards.                                                                                                                |
+| `src/lib/`               | Shared helpers such as `cn`, the project's class-name utility.                                                                                                                 |
+| `public/`                | Public assets. A file at `public/articles/story.webp` is referenced in code as `/articles/story.webp`.                                                                         |
+| `non_public/`            | Working/source copies of images, including `raw`, `new`, and `compressed` collections. This directory is ignored by Git; only assets copied into `public/` ship with the site. |
+| `scripts/`               | Local scripts (such as an image compression script). Ignored by Git.                                                                                                           |
 
 </details>
-
-## Pages and routes
-
-| URL                                    | File                                                   | Purpose                                                                                    |
-| -------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `/`                                    | `src/app/page.tsx`                                     | Homepage carousel and the first article and event in their data arrays.                    |
-| `/about`                               | `src/app/about/page.tsx`                               | About hero and executive departments. Executive content is currently defined in this page. |
-| `/articles`                            | `src/app/articles/page.tsx`                            | Article listing with sorting controls.                                                     |
-| `/events`                              | `src/app/events/page.tsx`                              | Event listing with sorting controls.                                                       |
-| `/articles/afc-toronto-nsl-2026`       | `src/app/articles/afc-toronto-nsl-2026/page.tsx`       | Article detail page.                                                                       |
-| `/articles/fifa-wc-revenue-2026`       | `src/app/articles/fifa-wc-revenue-2026/page.tsx`       | Article detail page with a revenue table.                                                  |
-| `/articles/jalen-duren-gamble-2026`    | `src/app/articles/jalen-duren-gamble-2026/page.tsx`    | Article detail page.                                                                       |
-| `/articles/josh-sargent-drama`         | `src/app/articles/josh-sargent-drama/page.tsx`         | Article detail page.                                                                       |
-| `/articles/kawhi-leonard-scandal-2026` | `src/app/articles/kawhi-leonard-scandal-2026/page.tsx` | Article detail page.                                                                       |
-| `/articles/man-city-charges-2026`      | `src/app/articles/man-city-charges-2026/page.tsx`      | Article detail page.                                                                       |
-| `/articles/mclaren-constructors-2025`  | `src/app/articles/mclaren-constructors-2025/page.tsx`  | Article detail page.                                                                       |
-| `/articles/miami-tfc-2025`             | `src/app/articles/miami-tfc-2025/page.tsx`             | Article detail page.                                                                       |
-| `/articles/ncaa-oua-2026`              | `src/app/articles/ncaa-oua-2026/page.tsx`              | Article detail page.                                                                       |
-| `/articles/super-bowl-2026`            | `src/app/articles/super-bowl-2026/page.tsx`            | Article detail page.                                                                       |
-| `/articles/tfc-mtl-comeback-2026`      | `src/app/articles/tfc-mtl-comeback-2026/page.tsx`      | Article detail page.                                                                       |
-| `/articles/tottenham-crisis-2026`      | `src/app/articles/tottenham-crisis-2026/page.tsx`      | Article detail page.                                                                       |
-| `/articles/valkyries-wnba-finals-2026` | `src/app/articles/valkyries-wnba-finals-2026/page.tsx` | Article detail page.                                                                       |
-| `/articles/wc-qualification-2026`      | `src/app/articles/wc-qualification-2026/page.tsx`      | Article detail page.                                                                       |
-| `/events/networking-recap-2026`        | `src/app/events/networking-recap-2026/page.tsx`        | Event recap detail page.                                                                   |
-| Not found                              | `src/app/not-found.tsx`                                | Custom 404 page.                                                                           |
-
-Article and event detail routes are individual page files rather than generated from a dynamic `[slug]` route. When adding a story, create its detail page folder and also add listing data; see [Adding and updating content](#adding-and-updating-content).
 
 ## Shared components
 
 <details>
 <summary>Site-wide and page components</summary>
 
-| Component                  | Responsibility                                                           |
-| -------------------------- | ------------------------------------------------------------------------ |
-| `Navbar.tsx`               | Site logo, navigation links, mobile menu, and theme control.             |
-| `Footer.tsx`               | Site footer, logo, and social links.                                     |
-| `ThemeToggle.tsx`          | Light/dark mode toggle; stores the preference in browser `localStorage`. |
-| `WideCarousel.tsx`         | Large image carousel used on the homepage.                               |
-| `AboutHero.tsx`            | Intro section and team image for the About page.                         |
-| `ExecutiveDepartments.tsx` | Expandable department groups; renders executive cards.                   |
-| `ExecutiveCard.tsx`        | One executive's photo, role, bio, and optional LinkedIn link.            |
-| `ArticleEventCard.tsx`     | Reusable card for an article or event in a listing.                      |
-| `ArticleSortDropdown.tsx`  | Sort selector used by article and event listings.                        |
-| `ArticleHero.tsx`          | Title, author, date, image, and caption for a story page.                |
-| `ArticleP.tsx`             | Consistently styled story paragraph.                                     |
-| `ArticleUL.tsx`            | Consistently styled story list.                                          |
-| `ArticleCarousel.tsx`      | Image carousel used within story content.                                |
-| `Divider.tsx`              | Shared horizontal divider.                                               |
+| Path                              | Responsibility                                                                                       |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `src/components/Navbar.tsx`       | Site logo, navigation links, mobile menu, and theme control.                                         |
+| `src/components/Footer.tsx`       | Site footer, logo, and social links.                                                                 |
+| `src/components/ThemeToggle.tsx`  | Light/dark mode toggle; stores the preference in browser `localStorage`.                             |
+| `src/components/WideCarousel.tsx` | Large image carousel used on the homepage.                                                           |
+| `src/components/`                 | Shared About, article, and event UI, including cards, sorting, story layout, and executive profiles. |
 
 </details>
 
 <details>
 <summary>UI primitives and feature-specific components</summary>
 
-| Path                                                   | Responsibility                                                        |
-| ------------------------------------------------------ | --------------------------------------------------------------------- |
-| `src/components/ui/button.tsx`                         | Button primitive with variants and sizes.                             |
-| `src/components/ui/card.tsx`                           | Card building blocks.                                                 |
-| `src/components/ui/carousel.tsx`                       | Embla-based carousel primitive.                                       |
-| `src/components/fifa-wc-revenue-2026/RevenueTable.tsx` | Revenue breakdown table used by that article.                         |
-| `src/components/examples/homepage_carousel.tsx`        | Carousel example/pattern; the homepage currently uses `WideCarousel`. |
+| Path                                   | Responsibility                                        |
+| -------------------------------------- | ----------------------------------------------------- |
+| `src/components/fifa-wc-revenue-2026/` | Revenue breakdown table used by the matching article. |
 
 </details>
 
@@ -142,10 +115,13 @@ Most components are server-rendered by default. Components that use React state,
 Article content has two parts: the detail page and the listing record.
 
 1. Add the hero image to `public/articles/` and use a clear, lowercase, hyphenated filename.
-2. Create `src/app/articles/<slug>/page.tsx`. Use existing article pages as templates. Include page metadata, `Navbar`, `ArticleHero`, story content, and `Footer`.
-3. Add an object to `articles` in `src/data/articles.ts` with all fields below.
-4. Keep the `link` identical to the route and the image path identical to the file's public URL.
-5. Put the newest article first. The homepage currently treats `articles[0]` as the latest story. The listing sort uses `publishedAt`.
+2. If needed, compress the image and conver it to `.webp` format using the script in `/scripts`.
+3. Create `src/app/articles/<slug>/page.tsx`. Use existing article pages as templates. Include page metadata, `Navbar`, `ArticleHero`, story content, and `Footer`.
+4. Add an object to `articles` in `src/data/articles.ts` with all fields below.
+5. Keep the `link` identical to the route and the image path identical to the file's public URL.
+6. Put the newest article first. The homepage currently treats `articles[0]` as the latest story.\* The listing sort uses `publishedAt`.
+
+\* May (or should) be changed in the future to automatically figure out the latest article using the `publishedAt` value.
 
 ```ts
 {
@@ -191,7 +167,6 @@ Current public asset groups:
 
 - Global styles and Tailwind CSS 4 imports live in `src/app/globals.css`.
 - Pages and components mostly use Tailwind utility classes. Reuse existing layout and colour patterns when extending the site.
-- `components.json` configures shadcn component conventions and aliases. UI primitives are in `src/components/ui/`.
 - The `@/` import alias points to `src/` (configured in `tsconfig.json`). For example, `@/components/Navbar` resolves to `src/components/Navbar.tsx`.
 - Shared page chrome (`Navbar` and `Footer`) is currently included directly in each page component.
 
@@ -204,7 +179,6 @@ Current public asset groups:
 | `tsconfig.json`                      | TypeScript options and `@/*` path alias.                                                                   |
 | `eslint.config.mjs`                  | ESLint configuration.                                                                                      |
 | `postcss.config.mjs`                 | PostCSS and Tailwind integration.                                                                          |
-| `components.json`                    | shadcn/ui configuration.                                                                                   |
 | `.gitignore`                         | Excludes generated output, local dependencies, environment files, and local-only asset/script directories. |
 
 There are no environment variables required by the current source configuration. Keep secrets out of source control if future integrations add them.

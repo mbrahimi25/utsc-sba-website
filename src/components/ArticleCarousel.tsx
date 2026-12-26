@@ -13,6 +13,10 @@ export default function ArticleCarousel({ images, alts, captions }: ArticleCarou
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<"left" | "right">("right");
 
+  if (images.length !== alts.length || images.length !== captions.length) {
+    throw new Error("ArticleCarousel requires images, alts, and captions to have the same length.");
+  }
+
   if (images.length === 0) return null;
 
   const activeImage = images[activeIndex];
